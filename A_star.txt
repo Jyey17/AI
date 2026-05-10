@@ -1,0 +1,62 @@
+from heapq import heappush, heappop
+
+# Graph representation
+graph = {
+    'A': [('B', 1), ('C', 3)],
+    'B': [('D', 3), ('E', 1)],
+    'C': [('G', 7)],
+    'D': [('F', 2)],
+    'E': [('G', 5)],
+    'F': [('G', 1)],
+    'G': []
+}
+
+# Heuristic values
+heuristic = {
+    'A': 6,
+    'B': 4,
+    'C': 4,
+    'D': 3,
+    'E': 2,
+    'F': 1,
+    'G': 0
+}
+
+def astar(start, goal):
+    open_list = []
+    heappush(open_list, (0, start))
+
+    g_cost = {start: 0}
+    parent = {start: None}
+
+    while open_list:
+        f, current = heappop(open_list)
+
+        if current == goal:
+            path = []
+
+            while current:
+                path.append(current)
+                current = parent[current]
+
+            path.reverse()
+            return path
+
+        for neighbor, cost in graph[current]:
+            temp_g = g_cost[current] + cost
+
+            if neighbor not in g_cost or temp_g < g_cost[neighbor]:
+                g_cost[neighbor] = temp_g
+
+                f_cost = temp_g + heuristic[neighbor]
+
+                heappush(open_list, (f_cost, neighbor))
+
+                parent[neighbor] = current
+
+    return None
+
+# Run A* algorithm
+path = astar('A', 'G')
+
+print("Shortest Path:", path)

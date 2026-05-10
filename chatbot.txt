@@ -1,0 +1,48 @@
+# Elementary Customer Support Chatbot
+
+print("===================================")
+print(" Welcome to Shopping Support Bot ")
+print("===================================")
+
+print("\nType 'bye' to exit.\n")
+
+while True:
+
+    user = input("You: ").lower()
+
+    # Greeting
+    if user in ["hello", "hi", "hey"]:
+        print("Bot: Hello! How can I help you today?")
+
+    # Product enquiry
+    elif "product" in user:
+        print("Bot: We have mobiles, laptops, headphones, and smart watches available.")
+
+    # Order status
+    elif "order" in user:
+        print("Bot: Please provide your Order ID to track your order.")
+
+    # Payment methods
+    elif "payment" in user:
+        print("Bot: We accept UPI, Credit Card, Debit Card, and Net Banking.")
+
+    # Delivery
+    elif "delivery" in user:
+        print("Bot: Delivery usually takes 3 to 5 working days.")
+
+    # Return policy
+    elif "return" in user:
+        print("Bot: Products can be returned within 7 days of delivery.")
+
+    # Contact support
+    elif "support" in user or "help" in user:
+        print("Bot: You can contact customer care at support@shop.com")
+
+    # Exit
+    elif user == "bye":
+        print("Bot: Thank you for visiting. Have a great day!")
+        break
+
+    # Default response
+    else:
+        print("Bot: Sorry, I didn't understand that.")

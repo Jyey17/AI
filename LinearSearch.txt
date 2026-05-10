@@ -1,0 +1,32 @@
+public class LinearSearchExample {
+    
+    public static Integer linearSearch(List<Integer> arr, Integer target) {
+        for (Integer i = 0; i < arr.size(); i++) {
+            if (arr[i] == target) {
+                return i; // return index if found
+            }
+        }
+        return -1; // not found
+    }
+    
+    public static void mainMethod() {
+        List<Integer> numbers = new List<Integer>{10, 20, 30, 40, 50};
+        Integer target = 30;
+        
+        Integer result = linearSearch(numbers, target);
+        
+        if (result != -1) {
+            System.debug('Element found at index: ' + result);
+        } else {
+            System.debug('Element not found');
+        }
+    }
+}
+
+#### debug :
+
+List<Integer> numbers = new List<Integer>{1,2,3,4,5};
+
+Integer result = LinearSearchExample.linearSearch(numbers, 4);
+
+System.debug('Element found at index: ' + result);
